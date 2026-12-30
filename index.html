@@ -10,6 +10,7 @@
         <link rel="stylesheet" href="css/L.Control.Layers.Tree.css">
         <link rel="stylesheet" href="css/qgis2web.css">
         <link rel="stylesheet" href="css/fontawesome-all.min.css">
+        <link rel="stylesheet" href="css/leaflet-search.css">
         <link rel="stylesheet" href="css/leaflet.photon.css">
         <link rel="stylesheet" href="./custom_code/custom.css">
         <style>
@@ -36,6 +37,7 @@
         <script src="js/labelgun.min.js"></script>
         <script src="js/labels.js"></script>
         <script src="js/leaflet.photon.js"></script>
+        <script src="js/leaflet-search.js"></script>
         <script src="data/bairros_estatisticas_arvores_1.js"></script>
         <script>
         var map = L.map('map', {
@@ -142,21 +144,12 @@
                         <td>' + (feature.properties['NM_BAIRRO'] !== null ? autolinker.link(String(feature.properties['NM_BAIRRO']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <td colspan="2">' + (feature.properties['arv_count'] !== null ? autolinker.link(String(feature.properties['arv_count']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['arv_sum'] !== null ? autolinker.link(String(feature.properties['arv_sum']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
                         <th scope="row">arv_mean</th>\
                         <td>' + (feature.properties['arv_mean'] !== null ? autolinker.link(String(feature.properties['arv_mean']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
                         <th scope="row">dens_copa</th>\
                         <td>' + (feature.properties['dens_copa'] !== null ? autolinker.link(String(feature.properties['dens_copa']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['rotulo_mapa'] !== null ? autolinker.link(String(feature.properties['rotulo_mapa']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                 </table>';
             var content = removeEmptyRowsFromPopupContent(popupContent, feature);
@@ -271,6 +264,16 @@
               addLabel(layer, i);
               i++;
         });
+        map.addControl(new L.Control.Search({
+            layer: layer_bairros_estatisticas_arvores_1,
+            initial: false,
+            hideMarkerOnCollapse: true,
+            propertyName: 'NM_BAIRRO'}));
+        if (typeof url === 'undefined') {
+            document.getElementsByClassName('search-button')[0].className += ' fa fa-binoculars';
+        } else {
+            document.getElementsByClassName('search-button')[1].className += ' fa fa-binoculars';
+        }
         resetLabels([layer_bairros_estatisticas_arvores_1]);
         map.on("zoomend", function(){
             resetLabels([layer_bairros_estatisticas_arvores_1]);
