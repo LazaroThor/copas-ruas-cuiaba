@@ -138,18 +138,18 @@
         layer_OpenStreetMap_0;
         map.addLayer(layer_OpenStreetMap_0);
         function pop_bairros_estatisticas_arvores_1(feature, layer) {
-            var popupContent = '<table>\
+            var popupContent = '<table style="font-family: sans-serif; font-size: 13px;">\
                     <tr>\
-                        <th scope="row">NM_BAIRRO</th>\
-                        <td>' + (feature.properties['NM_BAIRRO'] !== null ? autolinker.link(String(feature.properties['NM_BAIRRO']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                        <th scope="row" style="text-align:left; padding-right:8px;">Bairro</th>\
+                        <td><strong>' + (feature.properties['NM_BAIRRO'] !== null ? feature.properties['NM_BAIRRO'] : '') + '</strong></td>\
                     </tr>\
                     <tr>\
-                        <th scope="row">arv_mean</th>\
-                        <td>' + (feature.properties['arv_mean'] !== null ? autolinker.link(String(feature.properties['arv_mean']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                        <th scope="row" style="text-align:left; padding-right:8px;">Cobertura de copa nas ruas</th>\
+                        <td>' + (feature.properties['dens_copa'] !== null ? Number(feature.properties['dens_copa']).toFixed(2).replace('.', ',') + '%' : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <th scope="row">dens_copa</th>\
-                        <td>' + (feature.properties['dens_copa'] !== null ? autolinker.link(String(feature.properties['dens_copa']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                        <th scope="row" style="text-align:left; padding-right:8px;">Altura média das árvores</th>\
+                        <td>' + (feature.properties['arv_mean'] !== null ? Number(feature.properties['arv_mean']).toFixed(2).replace('.', ',') + ' m' : '') + '</td>\
                     </tr>\
                 </table>';
             var content = removeEmptyRowsFromPopupContent(popupContent, feature);
